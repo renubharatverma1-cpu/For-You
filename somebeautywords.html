@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You 😊</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  transition: 0.5s;
+}
+
+.card {
+  background: white;
+  padding: 30px;
+  border-radius: 25px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+  text-align: center;
+  max-width: 400px;
+  animation: fadeIn 1s ease;
+}
+
+input {
+  padding: 10px;
+  border-radius: 20px;
+  border: 1px solid #ddd;
+  width: 80%;
+  margin-bottom: 15px;
+  outline: none;
+}
+
+button {
+  margin-top: 10px;
+  padding: 12px 22px;
+  border: none;
+  border-radius: 25px;
+  background: #ff6f91;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #ff3e6c;
+}
+
+@keyframes fadeIn {
+  from {opacity: 0; transform: scale(0.9);}
+  to {opacity: 1; transform: scale(1);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="content">
+  <h2>Hey 😊</h2>
+
+  <input type="text" id="name" placeholder="Enter your name">
+
+  <button onclick="start()">Continue ➡️</button>
+</div>
+
+<audio id="boom" src="https://www.myinstants.com/media/sounds/vine-boom.mp3"></audio>
+
+<script>
+
+function start() {
+  let name = document.getElementById("name").value || "You";
+
+  document.getElementById("content").innerHTML = `
+    <h2>${name} 😄</h2>
+    <p>
+      You have one of the cutest smiles 😊<br>
+      Your vibe is honestly amazing ✨<br>
+      People like you make the day better 💫
+      You R Best , y r so guddd idk i can't
+      justify it click the button maybe a 
+       secret is waiting for y belive me 
+      it gonna be so cute moment of y life
+    </p>
+
+    <button onclick="prank()">One more thing 👀</button>
+  `;
+}
+
+function prank() {
+  document.body.style.background = "#000";
+
+  document.getElementById("boom").play();
+
+  document.getElementById("content").innerHTML = `
+    <img src="https://i.imgur.com/8Km9tLL.png" width="200" style="border-radius:20px;">
+    <h1 style="color:black;">😂 GOTCHA 😂</h1>
+    <h2 style="color:black;">See your face 🤡</h2>
+    <p style="color:black;">You got fooled HARD
+APRILs FOOl 😭🔥 ${name}</p>
+  `;
+}
+
+</script>
+
+</body>
+</html>
